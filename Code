@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>College Fitness & Running Tracker</title>
+</head>
+<body>
+
+  <h1>College Fitness & Running Progress Tracker</h1>
+
+  <h3>Enter Your Run Details</h3>
+
+  <label>Distance (km):</label><br>
+  <input type="number" id="distance"><br><br>
+
+  <label>Time (minutes):</label><br>
+  <input type="number" id="time"><br><br>
+
+  <button onclick="calculate()">Save Progress</button>
+
+  <h3 id="output"></h3>
+
+  <script>
+    function calculate() {
+      var distance = document.getElementById("distance").value;
+      var time = document.getElementById("time").value;
+
+      var pace = time / distance;
+
+      document.getElementById("output").innerText =
+        "Distance: " + distance + " km | Time: " + time +
+        " min | Pace: " + pace.toFixed(2) + " min/km";
+    }
+  </script>
+
+</body>
+</html>
