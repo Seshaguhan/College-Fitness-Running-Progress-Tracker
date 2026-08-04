@@ -1,34 +1,158 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>College Fitness & Running Tracker</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f9;
+      margin: 0;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 500px;
+      margin: auto;
+      background: white;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    h1 {
+      text-align: center;
+      color: #2c3e50;
+    }
+
+    label {
+      font-weight: bold;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      box-sizing: border-box;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background: #3498db;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #2980b9;
+    }
+
+    .result {
+      margin-top: 20px;
+      padding: 15px;
+      background: #ecf7ff;
+      border-left: 5px solid #3498db;
+      border-radius: 5px;
+    }
+
+    table {
+      width: 100%;
+      margin-top: 20px;
+      border-collapse: collapse;
+    }
+
+    th, td {
+      border: 1px solid #ddd;
+      padding: 8px;
+      text-align: center;
+    }
+
+    th {
+      background: #3498db;
+      color: white;
+    }
+  </style>
 </head>
 <body>
 
-  <h1>College Fitness & Running Progress Tracker</h1>
+  <div class="container">
+    <h1>🏃 College Fitness & Running Tracker</h1>
 
-  <h3>Enter Your Run Details</h3>
+    <h3>Enter Your Run Details</h3>
 
-  <label>Distance (km):</label><br>
-  <input type="number" id="distance"><br><br>
+    <label for="distance">Distance (km):</label>
+    <input type="number" id="distance" placeholder="Example: 5" min="0" step="0.1">
 
-  <label>Time (minutes):</label><br>
-  <input type="number" id="time"><br><br>
+    <label for="time">Time (minutes):</label>
+    <input type="number" id="time" placeholder="Example: 30" min="0">
 
-  <button onclick="calculate()">Save Progress</button>
+    <button onclick="calculate()">Save Progress</button>
 
-  <h3 id="output"></h3>
+    <div class="result" id="output" style="display:none;"></div>
+
+    <table id="history" style="display:none;">
+      <thead>
+        <tr>
+          <th>Distance</th>
+          <th>Time</th>
+          <th>Pace</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
 
   <script>
     function calculate() {
-      var distance = document.getElementById("distance").value;
-      var time = document.getElementById("time").value;
+      const distance = parseFloat(document.getElementById("distance").value);
+      const time = parseFloat(document.getElementById("time").value);
 
-      var pace = time / distance;
+      // Validation
+      if (!distance || !time || distance <= 0 || time <= 0) {
+        alert("Please enter valid distance and time values.");
+        return;
+      }
 
-      document.getElementById("output").innerText =
-        "Distance: " + distance + " km | Time: " + time +
-        " min | Pace: " + pace.toFixed(2) + " min/km";
+      // Pace calculation
+      const pace = time / distance;
+
+      // Calories estimate (approx. 60 kcal per km)
+      const calories = distance * 60;
+
+      // Show result
+      const output = document.getElementById("output");
+      output.style.display = "block";
+      output.innerHTML = `
+        <strong>Run Saved Successfully! 🎉</strong><br><br>
+        📍 <strong>Distance:</strong> ${distance.toFixed(1)} km<br>
+        ⏱️ <strong>Time:</strong> ${time.toFixed(0)} minutes<br>
+        🚀 <strong>Pace:</strong> ${pace.toFixed(2)} min/km<br>
+        🔥 <strong>Estimated Calories Burned:</strong> ${calories.toFixed(0)} kcal
+      `;
+
+      // Add to history table
+      const historyTable = document.getElementById("history");
+      historyTable.style.display = "table";
+
+      const tbody = historyTable.querySelector("tbody");
+      const row = tbody.insertRow();
+
+      row.insertCell(0).innerText = distance.toFixed(1) + " km";
+      row.insertCell(1).innerText = time.toFixed(0) + " min";
+      row.insertCell(2).innerText = pace.toFixed(2) + " min/km";
+
+      // Clear inputs
+      document.getElementById("distance").value = "";
+      document.getElementById("time").value = "";
     }
   </script>
 
